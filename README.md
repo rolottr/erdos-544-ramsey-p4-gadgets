@@ -4,23 +4,25 @@
 
 ## Main Results
 
-Let $\Delta_k := R(3, k+1) - R(3, k)$, so $R(3, k+m) - R(3, k) = \sum_{j=0}^{m-1} \Delta_{k+j}$. Prior uniform lower bounds (Burr–Erdős–Faudree–Schelp 1989; Xu–Shao–Radziszowski 2004; Gyárfás–Sebő–Trotignon 2012; Zhu–Xu–Radziszowski 2016) relied on gluing along independent sets (or single-vertex replacement), giving $\Delta_k \ge 3$, $\Delta_k + \Delta_{k+1} \ge 7$, $\Delta_k + \Delta_{k+1} + \Delta_{k+2} \ge 11$, and generally $R(3, k+m) - R(3, k) \ge \max(R(3, m+1) + 1,\; R(3, m+2) - 3)$.
+Let $\Delta_k := R(3, k+1) - R(3, k)$, so $R(3, k+m) - R(3, k) = \sum_{j=0}^{m-1} \Delta_{k+j}$. Prior lower bounds relied on gluing along independent sets or single-vertex replacement (Burr–Erdős–Faudree–Schelp 1989; Xu–Shao–Radziszowski 2004; Gyárfás–Sebő–Trotignon 2012; Zhu–Xu–Radziszowski 2016) and on the general superadditivity inequality recorded in Radziszowski's Dynamic Survey DS1.18 (April 2026), item 2.3(h) (Xu–Xie; Xu–Xie–Radziszowski):
+$$R(3, p + q - 1) \ge R(3, p) + R(3, q) + p - 2 \qquad (2 \le p \le q).$$
+Setting $p = m + 1$ and $q = k$ (for $k \ge m + 1$) gives $R(3, k+m) - R(3, k) \ge R(3, m+1) + m - 1$. Using the classical values $R(3, 3) = 6$, $R(3, 4) = 9$, $R(3, 5) = 14$, $R(3, 6) = 18$, $R(3, 7) = 23$, item 2.3(h) already gives general-$k$ gains of $7, 11, 17, 22, 28$ for $m = 2, 3, 4, 5, 6$ once $k \ge m + 1$ (stronger for $m = 4, 5, 6$ than the $15, 20, 25$ from Zhu–Xu–Radziszowski 2016 Construction 4).
 
 We prove three unconditional results:
 
-### 1. New Sharp Uniform Block Bounds for All $k \ge 3$ (Theorem 3)
+### 1. Sharp Uniform Block Bounds for All $k \ge 3$ — Three New General-$k$ Bounds ($m = 2, 3, 6$) (Theorem 3)
 
-Replacing an induced $P_4$ (guaranteed to exist in every critical $(3, k)$-graph for all $k \ge 3$ by Seinsche's cograph theorem) with five explicit, dual-verified triangle-free $P_4$-replacement gadgets of orders $12, 16, 21, 26, 34$, we prove unconditionally that **for every integer $k \ge 3$**:
+Replacing an induced $P_4$ (guaranteed to exist in every critical $(3, k)$-graph for all $k \ge 3$ by Seinsche's cograph theorem) with five explicit, dual-verified triangle-free $P_4$-replacement gadgets of orders $12, 16, 21, 26, 34$, we prove unconditionally that **for every integer $k \ge 3$**, $R(3, k+m) - R(3, k) \ge 8, 12, 17, 22, 30$ for $m = 2, 3, 4, 5, 6$. Compared against Radziszowski DS1.18 item 2.3(h), the **new general-$k$ bounds** are **$8$ for $m = 2$** (was $7$), **$12$ for $m = 3$** (was $11$), and **$30$ for $m = 6$** (was $28$ for $k \ge 7$); the bounds **$17$ ($m = 4$)** and **$22$ ($m = 5$)** match DS1.18 item 2.3(h) for large $k$ ($k \ge 5$ and $k \ge 6$, respectively) and are **not new for large $k$**, though our $P_4$-replacement recovers them uniformly from $k \ge 3$:
 
-| Step $m$ | Quantity | Prior Uniform Best ($k \ge 3$) | **New Unconditional Bound ($\forall k \ge 3$)** | Exact at $k=3$: $R(3, m+3) - R(3, 3)$ | Improvement |
-|---:|---|---:|---:|---:|---:|
-| $2$ | $R(3,k+2) - R(3,k)$ | $7$ (XSR Thm. 3 / GST) | **$8$** (12-vertex $P_4$-gadget) | **$8$** ($14 - 6$) | **$+1$ (sharp)** |
-| $3$ | $R(3,k+3) - R(3,k)$ | $11$ (ZXR Constr. 4 / GST) | **$12$** (16-vertex $P_4$-gadget) | **$12$** ($18 - 6$) | **$+1$ (sharp)** |
-| $4$ | $R(3,k+4) - R(3,k)$ | $15$ (XSR Thm. 3 & ZXR Constr. 4) | **$17$** (21-vertex $P_4$-gadget) | **$17$** ($23 - 6$) | **$+2$ (sharp)** |
-| $5$ | $R(3,k+5) - R(3,k)$ | $20$ (ZXR Constr. 4) | **$22$** (26-vertex $P_4$-gadget) | **$22$** ($28 - 6$) | **$+2$ (sharp)** |
-| $6$ | $R(3,k+6) - R(3,k)$ | $25$ (ZXR Constr. 4) | **$30$** (34-vertex $K_{35}-\{0\}$ $P_4$-gadget) | **$30$** ($36 - 6$) | **$+5$ (sharp)** |
+| Step $m$ | Quantity | Prior General-$k$ Best (DS1.18 item 2.3(h)) | **Our Uniform Bound ($\forall k \ge 3$)** | Exact at $k=3$: $R(3, m+3) - R(3, 3)$ | Status vs. Prior Best |
+|---:|---|---:|---:|---:|---|
+| $2$ | $R(3,k+2) - R(3,k)$ | $7$ ($k \ge 3$; DS1.18 2.3(h) / XSR 2004 / GST 2012 / ZXR 2016) | **$8$** (12-vertex $P_4$-gadget) | **$8$** ($14 - 6$) | **New general-$k$ bound ($+1$, sharp)** |
+| $3$ | $R(3,k+3) - R(3,k)$ | $11$ ($k \ge 4$; DS1.18 2.3(h) / GST 2012 / ZXR 2016) | **$12$** (16-vertex $P_4$-gadget) | **$12$** ($18 - 6$) | **New general-$k$ bound ($+1$, sharp)** |
+| $4$ | $R(3,k+4) - R(3,k)$ | $17$ ($k \ge 5$; DS1.18 2.3(h); ZXR Constr. 4 gave $15$) | **$17$** (21-vertex $P_4$-gadget) | **$17$** ($23 - 6$) | **Matches DS1.18 2.3(h)** (not new for $k \ge 5$; recovered uniformly from $k \ge 3$) |
+| $5$ | $R(3,k+5) - R(3,k)$ | $22$ ($k \ge 6$; DS1.18 2.3(h); ZXR Constr. 4 gave $20$) | **$22$** (26-vertex $P_4$-gadget) | **$22$** ($28 - 6$) | **Matches DS1.18 2.3(h)** (not new for $k \ge 6$; recovered uniformly from $k \ge 3$) |
+| $6$ | $R(3,k+6) - R(3,k)$ | $28$ ($k \ge 7$; DS1.18 2.3(h); ZXR Constr. 4 gave $25$) | **$30$** (34-vertex $K_{35}-\{0\}$ $P_4$-gadget) | **$30$** ($36 - 6$) | **New general-$k$ bound ($+2$ over DS1.18 2.3(h), sharp)** |
 
-In particular, every block of 6 consecutive Ramsey differences for $k \ge 3$ satisfies $\frac{1}{6}\sum_{j=0}^{5} \Delta_{k+j} \ge 5$ (compared to $25/6 \approx 4.17$ at $m=6$ and $33/7 \approx 4.71$ at $m=7$ from Construction 4). All five bounds are **exact** at $k = 3$ (the $k=3$ values $R(3,3)=6$ through $R(3,9)=36$ are classical exact Ramsey numbers).
+In particular, every block of 6 consecutive Ramsey differences for $k \ge 3$ satisfies $\frac{1}{6}\sum_{j=0}^{5} \Delta_{k+j} \ge 5$ (compared to $28/6 \approx 4.67$ for $k \ge 7$ from DS1.18 item 2.3(h), and $25/6 \approx 4.17$ from ZXR Construction 4). All five $P_4$-gadget bounds are **exact** at $k = 3$ (the $k=3$ values $R(3,3)=6$ through $R(3,9)=36$ are classical exact Ramsey numbers).
 
 ### 2. Universal Multi-Interface Replacement Barrier for $m = 1$ and $m = 2$ (Theorem 1)
 
@@ -83,6 +85,7 @@ Two completely independent exact verifiers are included:
 
 - P. Erdős (1981, 1993), Erdős–Sós conjecture on $R(3, k+1) - R(3, k)$.
 - S. A. Burr, P. Erdős, R. J. Faudree, R. H. Schelp (1989), *On the Difference between Consecutive Ramsey Numbers*, Utilitas Math. 35, 115–118.
+- S. P. Radziszowski (April 2026), *Small Ramsey Numbers*, Electronic Journal of Combinatorics, Dynamic Survey DS1.18, item 2.3(h) (recording $R(3, p+q-1) \ge R(3, p) + R(3, q) + p - 2$ for $2 \le p \le q$, due to Xu–Xie and Xu–Xie–Radziszowski).
 - X. Xu, Z. Shao, S. P. Radziszowski (2004); A. Gyárfás, A. Sebő, N. Trotignon (2012); R. Zhu, X. Xu, S. P. Radziszowski (2016), *A step forwards on the Erdős–Sós problem concerning the Ramsey numbers $R(3,k)$*, Discrete Appl. Math. 214, 216–221 (`arXiv:1507.01133`).
 - J. G. Kalbfleisch (1966) and J. Goedgebeur, S. P. Radziszowski (2013), uniqueness of the $(3,9;35)$-graph.
 - Erdős Problem a Day working report for [#544](https://erdosproblemaday.com/report/544) (nested critical chain through $k=8$ and one-interface gain-$3$ barrier).

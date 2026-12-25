@@ -5,7 +5,8 @@ Standalone stdlib-only deterministic verifier for Erdős Problem #544:
 
 Checks:
   1. Reproduces the baseline critical (3,k)-graphs for k=2..9 (orders 2,5,8,13,17,22,27,35).
-  2. Verifies every P4-replacement gadget in gadgets.json (m = 2, 3, 4, 5, 6; gains 8, 12, 17, 22, 30):
+  2. Verifies every P4-replacement gadget in gadgets.json (m = 2, 3, 4, 5, 6; gains 8, 12, 17, 22, 30;
+     new general-k bounds for m = 2, 3, 6 vs. Radziszowski DS1.18 item 2.3(h) gains 7, 11, 17, 22, 28):
        - Triangle-freeness of Q
        - Pairwise disjointness and independence of A_0, A_1, A_2, A_3
        - Forbidden cross-edges between A_i and A_j for all non-edges {i,j} of P4: (0,2), (0,3), (1,3)
@@ -260,8 +261,10 @@ def verify_all(data):
         verified[m] = (n, adj, part)
         sizes = [part.count(c) for c in range(5)]
         tight = sum(1 for _, a, r in salphas if a == r)
+        delta = (n - 4) - g["prior_best"]
+        status = f"NEW +{delta}" if delta > 0 else "matches DS1.18 2.3(h) for k>=m+1"
         print(
-            f"Gadget m={m}: n={n:2d}, gain={n-4:2d} (prior={g['prior_best']:2d}, sharp_at_k3={g['sharp_at_k3']:2d}), "
+            f"Gadget m={m}: n={n:2d}, gain={n-4:2d} (prior_DS1.18={g['prior_best']:2d}, {status}, sharp_at_k3={g['sharp_at_k3']:2d}), "
             f"16/16 subsets PASS (tight={tight}), |A0..A3,R|={sizes}"
         )
 

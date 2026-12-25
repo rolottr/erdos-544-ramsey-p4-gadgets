@@ -9,6 +9,8 @@
       "gain": 8,
       "sharp_at_k3": 8,
       "prior_best": 7,
+      "prior_best_source": "Radziszowski DS1.18 item 2.3(h) (k >= 3) / XSR 2004 / GST 2012 / ZXR 2016",
+      "new_general_k": true,
       "source": "Direct 12-vertex triangle-free P4-gadget (Q + w is isomorphic to the unique (3,5;13)-graph)",
       "part": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4],
       "edges": [
@@ -24,6 +26,8 @@
       "gain": 12,
       "sharp_at_k3": 12,
       "prior_best": 11,
+      "prior_best_source": "Radziszowski DS1.18 item 2.3(h) (k >= 4) / GST 2012 / ZXR 2016",
+      "new_general_k": true,
       "source": "Induced subgraph G_17 - {0} of the 17-vertex critical (3,6;17)-prefix",
       "part": [0, 3, 4, 1, 3, 2, 2, 0, 4, 4, 4, 1, 3, 4, 4, 4],
       "edges": [
@@ -39,7 +43,9 @@
       "n": 21,
       "gain": 17,
       "sharp_at_k3": 17,
-      "prior_best": 15,
+      "prior_best": 17,
+      "prior_best_source": "Radziszowski DS1.18 item 2.3(h) (k >= 5; matches for large k, recovered uniformly for k >= 3)",
+      "new_general_k": false,
       "source": "Induced subgraph G_22 - {0} of the 22-vertex critical (3,7;22)-prefix",
       "part": [0, 3, 4, 1, 3, 2, 2, 0, 4, 4, 4, 1, 3, 2, 4, 4, 0, 4, 4, 4, 4],
       "edges": [
@@ -68,7 +74,9 @@
       "n": 26,
       "gain": 22,
       "sharp_at_k3": 22,
-      "prior_best": 20,
+      "prior_best": 22,
+      "prior_best_source": "Radziszowski DS1.18 item 2.3(h) (k >= 6; matches for large k, recovered uniformly for k >= 3)",
+      "new_general_k": false,
       "source": "Induced subgraph G_27 - {0} of the 27-vertex critical (3,8;27)-graph",
       "part": [0, 3, 4, 1, 3, 2, 2, 0, 4, 4, 4, 1, 3, 2, 4, 4, 0, 4, 4, 4, 4, 3, 4, 4, 4, 2],
       "edges": [
@@ -103,7 +111,9 @@
       "n": 34,
       "gain": 30,
       "sharp_at_k3": 30,
-      "prior_best": 25,
+      "prior_best": 28,
+      "prior_best_source": "Radziszowski DS1.18 item 2.3(h) (k >= 7; ZXR 2016 Construction 4 gave 25)",
+      "new_general_k": true,
       "source": "Induced subgraph K_35 - {0} of the unique cyclic Kalbfleisch (3,9;35)-graph on Z/35Z with distances {1,7,11,16}",
       "cyclic_parent": {"order": 35, "distances": [1, 7, 11, 16], "deleted_vertex": 0},
       "interface_sets_in_Z35": {
